@@ -1,0 +1,419 @@
+import java.io.*;
+import java.util.*;
+class Library
+{
+    Scanner sc=new Scanner(System.in);
+    String fileName="D:\\Books.txt";
+    String memberFile="D:\\memberFile.txt";
+    String issueFile="D:\\issueFile.txt";
+    void addBook()
+    {
+        try {
+            FileWriter fw=new FileWriter(fileName, true);
+            System.out.print("Enter Book ID: ");
+            String id=sc.nextLine();
+            System.out.print("Enter Book Name: ");
+            String name=sc.nextLine();
+            System.out.print("Enter Author: ");
+            String author=sc.nextLine();
+            fw.write(id + "," + name + "," + author + "\n");
+            fw.close();
+            System.out.println("Book Added Successfully");
+        } catch (Exception e) {
+            System.out.println("Error");
+        }
+    }
+    void viewBooks()
+    {
+        try {
+            File file=new File(fileName);
+            if (!file.exists()) {
+                System.out.println("No records found");
+                return;
+            }
+            Scanner reader = new Scanner(file);
+            System.out.println("\nID\tName\tAuthor");
+            while (reader.hasNextLine()) {
+                String line=reader.nextLine();
+                String data[]=line.split(",");
+                if (data.length==3)
+                    System.out.println(data[0] + "\t" + data[1] + "\t" + data[2]);
+            }
+            reader.close();
+
+        } catch (Exception e) {
+            System.out.println("Error reading file");
+        }
+    }
+    void updateBook()
+    {
+        System.out.print("Enter Book ID to update: ");
+        String searchId = sc.nextLine();
+        File inputFile = new File(fileName);
+        File tempFile = new File("D:\\temp.txt");
+        boolean found = false;
+        try {
+            Scanner reader = new Scanner(inputFile);
+            FileWriter writer = new FileWriter(tempFile);
+
+            while (reader.hasNextLine()) {
+                String line = reader.nextLine();
+                String data[] = line.split(",");
+
+                if (data[0].equals(searchId)) {
+                    found = true;
+
+                    System.out.print("Enter New Book Name: ");
+                    String name = sc.nextLine();
+
+                    System.out.print("Enter New Author: ");
+                    String author = sc.nextLine();
+
+                    writer.write(searchId + "," + name + "," + author + "\n");
+                } else {
+                    writer.write(line + "\n");
+                }
+            }
+
+            reader.close();
+            writer.close();
+
+            inputFile.delete();
+            tempFile.renameTo(inputFile);
+
+            if (found)
+                System.out.println("Book Updated Successfully");
+            else
+                System.out.println("Book ID not found");
+
+        } catch (Exception e) {
+            System.out.println("Error");
+        }
+    }
+    void deleteBook()
+    {
+        System.out.print("Enter Book ID to delete: ");
+        String searchId = sc.nextLine();
+        File inputFile = new File(fileName);
+        File tempFile = new File("D:\\temp.txt");
+        boolean found = false;
+
+        try {
+            Scanner reader = new Scanner(inputFile);
+            FileWriter writer = new FileWriter(tempFile);
+
+            while (reader.hasNextLine()) {
+                String line = reader.nextLine();
+                String data[] = line.split(",");
+
+                if (data[0].equals(searchId)) {
+                    found = true;
+                    continue;
+                }
+
+                writer.write(line + "\n");
+            }
+
+            reader.close();
+            writer.close();
+
+            inputFile.delete();
+            tempFile.renameTo(inputFile);
+
+            if (found)
+                System.out.println("Book Deleted Successfully");
+            else
+                System.out.println("Book ID not found");
+
+        } catch (Exception e) {
+            System.out.println("Error");
+        }
+    }
+    void addMember()
+    {
+    try {
+        FileWriter fw = new FileWriter(memberFile, true);
+        System.out.print("Enter Member ID: ");
+        String id = sc.nextLine();
+        System.out.print("Enter Name: ");
+        String name = sc.nextLine();
+        System.out.print("Enter Phone: ");
+        String phone = sc.nextLine();
+        fw.write(id + "," + name + "," + phone + "\n");
+        fw.close();
+        System.out.println("Member Added Successfully");
+
+    } catch (Exception e) {
+        System.out.println("Error");
+    }
+    }
+    void viewMembers()
+    {
+    try {
+        File file= new File(memberFile);
+        if (!file.exists()) {
+            System.out.println("No records found");
+            return;
+        }
+        Scanner reader=new Scanner(file);
+        System.out.println("\nID\tName\tPhone");
+        while (reader.hasNextLine()) {
+            String line=reader.nextLine();
+            String data[]=line.split(",");
+            if (data.length == 3)
+                System.out.println(data[0] + "\t" + data[1] + "\t" + data[2]);
+        }
+
+        reader.close();
+
+    } catch (Exception e) {
+        System.out.println("Error");
+    }
+}
+void updateMember()
+{
+    System.out.print("Enter Member ID to update: ");
+    String searchId = sc.nextLine();
+    File inputFile = new File(memberFile);
+    File tempFile = new File("D:\\temp.txt");
+    boolean found = false;
+    try {
+        Scanner reader=new Scanner(inputFile);
+        FileWriter writer=new FileWriter(tempFile);
+        while (reader.hasNextLine()) {
+            String line = reader.nextLine();
+            String data[] = line.split(",");
+            if (data[0].equals(searchId)) {
+                found = true;
+
+                System.out.print("Enter New Name: ");
+                String name = sc.nextLine();
+
+                System.out.print("Enter New Phone: ");
+                String phone = sc.nextLine();
+
+                writer.write(searchId + "," + name + "," + phone + "\n");
+            } else {
+                writer.write(line + "\n");
+            }
+        }
+
+        reader.close();
+        writer.close();
+
+        inputFile.delete();
+        tempFile.renameTo(inputFile);
+
+        if (found)
+            System.out.println("Member Updated Successfully");
+        else
+            System.out.println("Member not found");
+
+    } catch (Exception e) {
+        System.out.println("Error");
+    }
+}
+void deleteMember()
+{
+    System.out.print("Enter Member ID to delete: ");
+    String searchId = sc.nextLine();
+    File inputFile = new File(memberFile);
+    File tempFile = new File("D:\\temp.txt");
+    boolean found = false;
+    try {
+        Scanner reader=new Scanner(inputFile);
+        FileWriter writer=new FileWriter(tempFile);
+       while (reader.hasNextLine()) {
+            String line = reader.nextLine();
+            String data[] = line.split(",");
+    if (data[0].equals(searchId)) {
+                found = true;
+                continue;
+            }
+
+            writer.write(line + "\n");
+        }
+
+        reader.close();
+        writer.close();
+
+        inputFile.delete();
+        tempFile.renameTo(inputFile);
+
+        if (found)
+            System.out.println("Member Deleted Successfully");
+        else
+            System.out.println("Member not found");
+
+    } catch (Exception e) {
+        System.out.println("Error");
+    }
+}
+void issueBook()
+{
+    try {
+        System.out.print("Enter Book Name: ");
+        String bookName = sc.nextLine();
+        File bookFile = new File(fileName);
+        if (!bookFile.exists())
+        {
+            System.out.println("No Books found");
+            return;
+        }
+        Scanner reader = new Scanner(bookFile);
+        boolean found= false;
+        while (reader.hasNextLine()) {
+            String line=reader.nextLine();
+            String data[]=line.split(",");
+            if (data.length == 3 && data[1].equalsIgnoreCase(bookName))
+            {
+                found=true;
+                break;
+        }
+    }
+        reader.close();
+        if (!found)
+        {
+            System.out.println("Books not found in library");
+            return;
+        }
+        System.out.print("Enter Member Name: ");
+        String memberName = sc.nextLine();
+
+        File memFile = new File(memberFile);
+
+        if (!memFile.exists()) {
+        System.out.println("No Members found");
+        return;
+        }
+
+        Scanner reader2 = new Scanner(memFile);
+        boolean f = false;
+
+        while (reader2.hasNextLine()) {
+        String line = reader2.nextLine();   
+        String data[] = line.split(",");
+
+        if (data.length == 3 && data[1].equalsIgnoreCase(memberName)) {
+        f = true;
+        break;
+    }
+}
+
+reader2.close();   
+
+if (!f) {
+    System.out.println("Member not found in library");
+    return;
+}
+       
+        FileWriter fw = new FileWriter(issueFile, true);
+        String date = new Date().toString(); // current date
+
+        fw.write(bookName + "," + memberName + "," + date + "\n");
+        fw.close();
+
+        System.out.println("Book Issued Successfully");
+
+    } catch (Exception e) {
+        System.out.println("Error");
+    }
+}
+void viewIssuedBooks()
+{
+    try {
+        File file = new File(issueFile);
+        if (!file.exists()) {
+            System.out.println("No records found");
+            return;
+        }
+        Scanner reader = new Scanner(file);
+        System.out.println("\nBookName\tMemberName\tDate");
+        while (reader.hasNextLine()) {
+            String line=reader.nextLine();
+            String data[]=line.split(",");
+            if (data.length == 3)
+                System.out.println(data[0] + "\t" + data[1] + "\t" + data[2]);
+        }
+        reader.close();
+
+    } catch (Exception e) {
+        System.out.println("Error");
+    }
+}
+        
+    }
+
+
+public class LibraryMain
+{
+    public static void main(String args[])
+    {
+        Scanner sc = new Scanner(System.in);
+        Library ob = new Library();
+
+        int choice;
+
+        while (true)
+        {
+            System.out.println("\n===== LIBRARY MENU =====");
+            System.out.println("1. Add Book");
+            System.out.println("2. View Books");
+            System.out.println("3. Update Book");
+            System.out.println("4. Delete Book");
+            System.out.println("5. Add Member");
+            System.out.println("6. View Members");
+            System.out.println("7. Update Member");
+            System.out.println("8. Delete Member");
+            System.out.println("9.  Issue Book");
+            System.out.println("10. View Issue Book");
+            System.out.println("11. Exit");
+            
+            
+            System.out.print("Enter choice: ");
+
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice)
+            {
+                case 1:
+                    ob.addBook();
+                    break;
+                case 2:
+                    ob.viewBooks();
+                    break;
+                case 3:
+                    ob.updateBook();
+                    break;
+                case 4:
+                    ob.deleteBook();
+                    break;
+                case 5:
+                    ob.addMember();
+                    break;
+                case 6:
+                    ob.viewMembers();
+                    break;
+                case 7:
+                    ob.updateMember();
+                    break;
+                case 8:
+                    ob.deleteMember();
+                    break;
+                case 9:
+                     ob.issueBook();
+                     break;
+                case 10:
+                     ob.viewIssuedBooks();
+                     break;
+                case 11: 
+                    System.exit(0);
+                     break;
+                
+                default:
+                    System.out.println("Invalid choice");
+            }
+        }
+    }
+}
